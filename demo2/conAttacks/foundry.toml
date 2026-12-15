@@ -1,0 +1,16 @@
+[profile.default]
+src = 'src'
+out = 'out'
+libs = ['lib']
+remappings = ['@openzeppelin/=lib/openzeppelin-contracts/']
+
+# [lab-1217] Foundry >= 1.0 only reads rpc_endpoints as a top-level table (it is ignored inside [profile.default]),
+# and rpc.ankr.com now requires an API key. Free public archive endpoints are used instead (only lab12 forks chains).
+# If one is rate-limited, swap in a backup:
+#   mainnet: https://gateway.tenderly.co/public/mainnet | https://eth-mainnet.public.blastapi.io | https://rpc.mevblocker.io
+#   bsc:     https://56.rpc.thirdweb.com
+[rpc_endpoints]
+mainnet = "https://eth.drpc.org"
+bsc = "https://bsc-mainnet.public.blastapi.io"
+
+# See more config options https://github.com/foundry-rs/foundry/tree/master/config
